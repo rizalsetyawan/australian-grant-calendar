@@ -564,6 +564,25 @@
     return "detail.html?id=" + encodeURIComponent(grant.id);
   }
 
+  /* Versi grant sesuai bahasa aktif: field di objek `en` menimpa field utama.
+     Testimoni & extraLinks digabung per indeks (cukup role/text/label). */
+  function localizeGrant(grant) {
+    if (!grant || lang !== "en" || !grant.en) return grant;
+    var copy = Object.assign({}, grant, grant.en);
+    delete copy.en;
+    if (grant.en.testimonials && grant.testimonials) {
+      copy.testimonials = grant.testimonials.map(function (tm, i) {
+        return Object.assign({}, tm, grant.en.testimonials[i] || {});
+      });
+    }
+    if (grant.en.extraLinks && grant.extraLinks) {
+      copy.extraLinks = grant.extraLinks.map(function (lk, i) {
+        return Object.assign({}, lk, grant.en.extraLinks[i] || {});
+      });
+    }
+    return copy;
+  }
+
   /* ---------- Animasi muncul saat digulir ---------- */
   var revealObserver = null;
   function observeReveals(root) {
@@ -705,7 +724,10 @@
       var savedOnly = els.savedToggle.getAttribute("aria-pressed") === "true";
 
       var rows = grants
-        .map(function (grant) { return { grant: grant, computed: computeStatus(grant, today) }; })
+        .map(function (grant) {
+          var lg = localizeGrant(grant);
+          return { grant: lg, computed: computeStatus(lg, today) };
+        })
         .filter(function (row) {
           if (category && row.grant.category !== category) return false;
           if (!matchesStatusFilter(row.computed, status)) return false;
@@ -749,17 +771,34 @@
       els.savedCount.textContent = savedIds.size ? String(savedIds.size) : "";
     }
 
-    /* opsi kategori dibangun dari data */
-    var seen = [];
-    grants.forEach(function (g) {
-      if (g.category && seen.indexOf(g.category) === -1) seen.push(g.category);
-    });
-    seen.forEach(function (category) {
-      var opt = document.createElement("option");
-      opt.value = category;
-      opt.textContent = category;
-      els.category.appendChild(opt);
-    });
+    /* opsi kategori dibangun dari data (mengikuti bahasa aktif) */
+    function buildCategoryOptions() {
+      var current = els.category.value;
+      var seen = [];
+      grants.forEach(function (g) {
+        var c = localizeGrant(g).category;
+        if (c && seen.indexOf(c) === -1) seen.push(c);
+      });
+      els.category.innerHTML = "";
+      var allOpt = document.createElement("option");
+      allOpt.value = "";
+      allOpt.textContent = t("catAll");
+      els.category.appendChild(allOpt);
+      seen.forEach(function (category) {
+        var opt = document.createElement("option");
+        opt.value = category;
+        opt.textContent = category;
+        els.category.appendChild(opt);
+      });
+      /* pilihan sebelumnya diterjemahkan padanannya di bahasa baru */
+      if (current) {
+        var match = grants.find(function (g) {
+          return g.category === current || (g.en && g.en.category === current);
+        });
+        els.category.value = match ? localizeGrant(match).category : "";
+      }
+    }
+    buildCategoryOptions();
 
     els.search.addEventListener("input", function () { render(); });
     els.category.addEventListener("change", function () { render(); });
@@ -807,8 +846,9 @@
     if (testimoniEl) {
       var featured = [];
       grants.forEach(function (g) {
-        (g.testimonials || []).forEach(function (t) {
-          if (t.featured) featured.push({ grant: g, testi: t });
+        var lg = localizeGrant(g);
+        (lg.testimonials || []).forEach(function (tm) {
+          if (tm.featured) featured.push({ grant: lg, testi: tm });
         });
       });
       testimoniEl.innerHTML = featured
@@ -833,7 +873,7 @@
     }
     }
     renderTestimoni();
-    rerenderers.push(function () { render(); renderTestimoni(); });
+    rerenderers.push(function () { buildCategoryOptions(); render(); renderTestimoni(); });
 
     /* statistik pembuka: dihitung dari data, bukan ditulis tangan */
     var todayForStats = new Date();
@@ -945,7 +985,7 @@
     if (!container) return;
 
     var id = new URLSearchParams(location.search).get("id");
-    var grant = grants.find(function (g) { return g.id === id; });
+    var grant = localizeGrant(grants.find(function (g) { return g.id === id; }));
 
     if (!grant) {
       container.innerHTML =
@@ -956,7 +996,7 @@
       if (relatedList) {
         var nowDate = new Date();
         relatedList.innerHTML = grants
-          .map(function (g) { return relatedRowHTML(g, nowDate); })
+          .map(function (g) { return relatedRowHTML(localizeGrant(g), nowDate); })
           .join("");
       }
       observeReveals(document);
@@ -1051,7 +1091,9 @@
         target.setAttribute("aria-pressed", String(pressed));
         target.textContent = pressed ? t("saved") : t("save");
       } else if (action === "calendar") {
-        downloadICS(grant);
+        var currentGrant =
+          localizeGrant(grants.find(function (g) { return g.id === grant.id; })) || grant;
+        downloadICS(currentGrant);
       }
     });
     }
@@ -1059,7 +1101,7 @@
     if (relatedList) {
       relatedList.innerHTML = grants
         .filter(function (g) { return g.id !== grant.id; })
-        .map(function (g) { return relatedRowHTML(g, today); })
+        .map(function (g) { return relatedRowHTML(localizeGrant(g), today); })
         .join("");
     }
     observeReveals(document);

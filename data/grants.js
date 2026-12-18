@@ -3,6 +3,9 @@
  *
  * Cara memperbarui oleh admin (tidak perlu menyentuh kode lain):
  * - Tambah/ubah entri di array AUSTRALIAN_GRANTS di bawah ini, lalu simpan file.
+ * - Versi English tiap grant ada di objek `en` pada entri yang sama; field yang
+ *   ada di `en` menimpa field utama saat bahasa English dipilih (testimoni dan
+ *   extraLinks di `en` cukup berisi field yang berubah, digabung per indeks).
  * - Tanggal memakai format ISO "YYYY-MM-DD" atau null bila belum diumumkan.
  *   Field null disembunyikan dari tampilan, kecuali Dibuka/Deadline yang
  *   menampilkan "Belum diumumkan".
@@ -74,6 +77,41 @@ window.AUSTRALIAN_GRANTS = [
       },
     ],
     sourceCheckedAt: "2026-12-16",
+    en: {
+      providerType: "Australian Government — DFAT",
+      category: "Research & collaboration",
+      summary:
+        "The Australia-Indonesia Institute (AII) grants program under DFAT for activities that strengthen cooperation and mutual understanding between Australia and Indonesia. The 2026–27 round closed on 1 October 2026; the official page states application results are expected to be notified in December 2026.",
+      meta: [
+        ["Program type", "Australia–Indonesia collaboration grants"],
+        ["Organiser", "Australia-Indonesia Institute, DFAT"],
+        ["Round", "2026–27 (closed 1 Oct 2026)"],
+        ["Result notification", "Expected December 2026"],
+      ],
+      benefits: ["Grant values vary by project; details are listed on the official AII recipients list"],
+      requirements: {
+        general: [
+          "Follow the eligibility criteria and official guidelines of the Australia-Indonesia Institute Grants Program 2026–27 (guide link below)",
+          "Check the next call and its deadlines on the DFAT page before applying",
+        ],
+        academic: [],
+        documents: [],
+      },
+      notes: [
+        "Verified from the DFAT page accessed via browser (16 Dec 2026): the 2026–27 round closed on 1 October 2026 and result notifications are expected in December 2026.",
+      ],
+      extraLinks: [{ label: "AII grant recipients 2025–26" }],
+      testimonials: [
+        {
+          role: "AII recipient 2025–26 — Immersion",
+          text: "A bilingual celebration of Rifaiyah textile art by women in Batang, Indonesia, staged at Darwin Festival 2026 — part of the 2025–26 AII recipients' project series in language, culture, and the arts.",
+        },
+        {
+          role: "AII recipient 2025–26 — climate-resilient coastal fisheries",
+          text: "Opening access to knowledge and tools for climate-resilient Indonesian coastal fisheries, one of the projects on the AII 2025–26 recipients list in the climate resilience field.",
+        },
+      ],
+    },
   },
   {
     id: "aag",
@@ -147,6 +185,53 @@ window.AUSTRALIAN_GRANTS = [
       },
     ],
     sourceCheckedAt: "2026-12-16",
+    en: {
+      providerType: "Australian Government — DFAT",
+      category: "Alumni",
+      fundingNote: "Preference for AUD 3,000–10,000 per proposal",
+      summary:
+        "Australian Alumni Grants (AAG) nurtures the active community of Australian alumni in Indonesia and supports the professional development of Australian alumni through standalone activities that strengthen connections with Australia, the application of new knowledge and skills, and collaboration among alumni.",
+      meta: [
+        ["Activity destination", "Indonesia"],
+        ["Funding method", "Reimbursement and direct payment to service providers (preferred); advances are considered but less preferred"],
+        ["Activity deadline", "Completed within 3 months of the grant being awarded"],
+      ],
+      benefits: [
+        "Preference for proposals in the AUD 3,000–10,000 range",
+        "Reimbursement of activity costs and direct payment to service providers",
+      ],
+      requirements: {
+        general: [
+          "Indonesian citizens who graduated from a recognised Australian tertiary institution — including recipients of Australian Government or Indonesian Government scholarships in Australia, full fee-paying students, Australia Awards short course/fellowship or ELICOS participants, and participants in Australian Government programs (e.g. AIYEP, Bridge Project, AIYEP/ELTA, visiting journalist)",
+          "Activities in the form of standalone activities with clear completion milestones",
+          "Activities may take the form of knowledge exchange, workshops/conferences, mentoring, research, public awareness campaigns, organisational strengthening, or community development",
+        ],
+        academic: [
+          "The field is not limited to a single discipline; proposals are assessed on fit with AAG objectives and application completeness",
+        ],
+        documents: [
+          "Complete application form answering the key application questions",
+          "Read the Australian Alumni Grants Guidelines 2026 before applying (guide link below)",
+        ],
+      },
+      notes: [
+        "According to the official page, AAG applications are currently closed; check the website regularly for the next application round.",
+        "According to the Australian Alumni Grants Guidelines 2026, AAI opens two application windows per year (subject to budget availability); each window opens for two weeks and is announced through the AAI newsletter, website, and social media, with a deadline of 24:00 WIB on the advertised date.",
+        "Under the same 2026 Guidelines, the scheme also targets current AAI master's and PhD students — this page covers only the alumni pathway.",
+        "Applicants with disability may request AAI assistance to complete the online application.",
+        "Contact: Grants@australiaawardsindonesia.org with the subject “Queries – AAG 2026”.",
+      ],
+      testimonials: [
+        {
+          role: "Australian Alumni Grants recipient",
+          text: "Launched Indonesian Scholars in WASH (INSWASH), which brings together researchers, professionals, and policymakers for knowledge exchange and partnerships in the water, sanitation, and hygiene (WASH) sector in Indonesia.",
+        },
+        {
+          role: "AAI alumni success story",
+          text: "AAI's Alumni Success Stories page features alumni stories such as Dr Ivan Rizal Sini in health, Miftahur Rizqi Akbar with research impacting Indonesian farmers, and Febryani Sabatira from grassroots action to global maritime policy.",
+        },
+      ],
+    },
   },
   {
     id: "dap-surabaya",
@@ -211,6 +296,55 @@ window.AUSTRALIAN_GRANTS = [
       },
     ],
     sourceCheckedAt: "2026-12-16",
+    en: {
+      provider: "Australian Consulate-General in Surabaya",
+      providerType: "Australian Government — DFAT",
+      category: "Community",
+      destination: "East Java & Central Java",
+      fundingNote: "Up to IDR 150,000,000 per project",
+      summary:
+        "A flexible small grants program funded by the Australian Government and managed by the Australian Consulate-General in Surabaya to support small-scale sustainable development projects in East Java and Central Java, including training, services, community development, and small infrastructure.",
+      fieldOfStudy: [
+        "Education",
+        "Economy & livelihoods",
+        "Agriculture & rural development",
+        "GEDSI",
+        "Climate & disaster risk reduction",
+        "Environment",
+        "Health, water, sanitation & hygiene",
+      ],
+      meta: [
+        ["Eligible regions", "East Java and Central Java"],
+        ["Budget limit", "Up to IDR 150,000,000 per project"],
+        ["Project duration", "Maximum 24 months from disbursement of funds"],
+        ["Application deadline", "9 Nov 2026 at 23:00 WIB"],
+      ],
+      benefits: ["Funding of up to IDR 150,000,000 per project for measurable small-scale development activities"],
+      requirements: {
+        general: [
+          "Educational institutions, associations/communities, foundations, organisations, or other entities engaged in development activities in East Java/Central Java",
+          "Projects with clear, specific, achievable, measurable, and sustainable development impact",
+          "Not available to UN/multilateral bodies, governments/government agencies, Australian NGOs, or private businesses",
+          "Indonesian legal incorporation is preferred (e.g. deed of establishment/Ministry of Law and Human Rights decree) but not required",
+        ],
+        academic: [],
+        documents: [
+          "Applications are submitted only via SmartyGrants (form in Indonesian or English — choose one, not both)",
+          "Detailed full-cost project budget",
+          "Two referees from outside the applicant organisation",
+          "The organisation's child protection policy, or a statement of commitment to DFAT's Child Protection Policy if none exists yet",
+        ],
+      },
+      notes: [
+        "DAP 2026–27 online information sessions were held on 9 and 22 October 2026.",
+        "Applications by email/physical letters will not be assessed. Funding must not be used for commercial activities, routine salaries/operational costs, vehicles, international travel, or Australian commercial/political decisions.",
+        "Recipients must sign a contract, keep complete financial records, report project completion through SmartyGrants, and comply with DFAT's Child Protection Policy.",
+      ],
+      extraLinks: [
+        { label: "Application form (Indonesian)" },
+        { label: "Application form (English)" },
+      ],
+    },
   },
   {
     id: "asean-australia-grants",
@@ -270,6 +404,41 @@ window.AUSTRALIAN_GRANTS = [
       },
     ],
     sourceCheckedAt: "2026-12-16",
+    en: {
+      category: "Research & collaboration",
+      summary:
+        "The ASEAN Australia Centre grants program for initiatives that strengthen Australia's engagement with Southeast Asia and ASEAN. The 2026–27 round funds projects across three streams: economic engagement, creative industries and cultural connections, and Asia capability development, aligned with the AAC's four pillars (business, education, culture, and community).",
+      meta: [
+        ["Round", "2026–27 (3 streams)"],
+        ["Stream 1", "Economic engagement"],
+        ["Stream 2", "Creative industries & cultural connections"],
+        ["Stream 3", "Asia capability"],
+      ],
+      requirements: {
+        general: [
+          "Stream 1 — economic engagement: focus on the priority sectors of Invested: Australia's Southeast Asia Economic Strategy to 2040 with an inclusive, private-sector-led approach",
+          "Stream 2 — creative industries and culture: exchanges, residencies, capacity development, and export/market development pathways for creative workers and organisations",
+          "Stream 3 — Asia capability: leverage Southeast Asian students in Australia for Southeast Asia literacy, or build benchmarking tools for Australian professionals",
+          "Follow the criteria and guidelines on the official ASEAN Australia Centre page",
+        ],
+        academic: [],
+        documents: [],
+      },
+      notes: [
+        "Official AAC page accessed via browser (16 Dec 2026): application deadlines and funding values per stream are not listed on the program page — check the announcements at the official link.",
+      ],
+      extraLinks: [{ label: "AAC grants recipients 2024–2025" }],
+      testimonials: [
+        {
+          role: "ASEAN Australia Grants recipient",
+          text: "The “We are weaving oceans” program created a reciprocal exchange network between Australian and Filipino artists together with grassroots communities, Indigenous communities, artist initiatives, and festivals across Southeast Asia.",
+        },
+        {
+          role: "ASEAN Australia Grants recipient — research",
+          text: "Research on a business-led digital transformation agenda for Australia–ASEAN engagement in Indonesia and Vietnam, whose findings were presented at Australian Engagement Forums in Sydney and Melbourne.",
+        },
+      ],
+    },
   },
   {
     id: "australia-awards-short-courses",
@@ -332,6 +501,44 @@ window.AUSTRALIAN_GRANTS = [
       },
     ],
     sourceCheckedAt: "2026-12-16",
+    en: {
+      providerType: "Australian Government — DFAT",
+      category: "Short-term training",
+      fundingNote: "Full costs are generally covered in line with course conditions",
+      summary:
+        "Australia Awards Short Courses are short courses of 2–3 weeks in Australia for emerging leaders (*decision-makers* and *influencers*) to develop skills through education from reputable Australian providers, with three-day pre- and post-course workshops in Indonesia and a development project (*Award Project*) in their home organisation. Up to 12 courses for around 300 participants are offered each year.",
+      meta: [
+        ["Duration", "Generally 2–3 weeks in Australia + 3-day pre/post workshops in Indonesia"],
+        ["Courses listed", "Courses 2027–2028 (per course, dates may change)"],
+        ["Participants per year", "Up to ±12 courses for ±300 participants"],
+      ],
+      benefits: [
+        "Course tuition/delivery costs fully covered",
+        "Return international airfare to the course location in Australia",
+        "Pre- and post-course workshops in Indonesia including domestic tickets to the workshop location",
+        "Accommodation and stipend while in Indonesia and Australia",
+        "Australian visa and health insurance during the course",
+      ],
+      requirements: {
+        general: [
+          "Intended for decision-makers and influencers who want to develop skills and networks through specialist courses at Australian education providers",
+          "Participants complete an individual/group Award Project to apply their learning in their home organisation and community",
+          "Specific requirements follow the official call for the relevant course on the Australia Awards in Indonesia page",
+        ],
+        academic: [],
+        documents: ["Application documents follow the official call for the relevant course (see official link)"],
+      },
+      notes: [
+        "The Short Courses 2027–2028 list is TBC; AAI/DFAT may change course titles or cancel courses without notice.",
+        "A tender (RFT) for additional course providers may be announced without prior notice, subject to DFAT approval.",
+      ],
+      testimonials: [
+        {
+          role: "Social Protection Policy Short Course alumnus — Head of the Research and Development Centre for Informatics Applications and IKP (Public Information and Communication), Ministry of Communication and Informatics of the Republic of Indonesia",
+          text: "After studying Australian social protection policy and discussing with experts, his Award Project produced an interactive dashboard that has been used to prepare policy briefs in five regencies.",
+        },
+      ],
+    },
   },
   {
     id: "koneksi-research-grants",
@@ -379,6 +586,34 @@ window.AUSTRALIAN_GRANTS = [
       },
     ],
     sourceCheckedAt: "2026-12-16",
+    en: {
+      providerType: "Supported by the Australian Government, delivered by Cowater International",
+      category: "Research & collaboration",
+      summary:
+        "KONEKSI facilitates collaborative research grant opportunities between Indonesia and Australia through its official Collaborative Grant Opportunities page. Institutional partners featured by KONEKSI include Bappenas, BRIN, Kemdiktisaintek, and DFAT. Active calls, themes, and deadlines are announced on KONEKSI's official opportunities page.",
+      meta: [
+        ["Program type", "Indonesia–Australia collaborative research grants"],
+        ["Deliverer", "Cowater International (supported by the Australian Government)"],
+        ["Institutional partners", "Bappenas · BRIN · Kemdiktisaintek · DFAT"],
+      ],
+      requirements: {
+        general: [
+          "Follow the themes, criteria, and deadlines on the active calls on KONEKSI's Collaborative Grant Opportunities page",
+          "Check the official link for currently open opportunities before applying",
+        ],
+        academic: [],
+        documents: [],
+      },
+      notes: [
+        "The KONEKSI opportunities list loads dynamically (JavaScript) so per-call deadlines could not be read when the data was checked (16 Dec 2026); verify directly via the official link.",
+      ],
+      testimonials: [
+        {
+          role: "Flood-Eye team (Telkom University × University of Wollongong × BPBD Semarang)",
+          text: "The Flood-Eye system monitors river conditions with radar sensors, cameras, and AI for earlier flood warnings in Semarang; this collaboration is building a pathway towards use by the city government. Runoff from the highlands can reach the river within 45 minutes — every minute matters for community preparedness.",
+        },
+      ],
+    },
   },
   {
     id: "anu-smeru-crg",
@@ -446,6 +681,49 @@ window.AUSTRALIAN_GRANTS = [
       },
     ],
     sourceCheckedAt: "2026-12-16",
+    en: {
+      providerType: "ANU Indonesia Project and SMERU Research Institute",
+      category: "Research & collaboration",
+      fundingNote: "Up to AUD 10,000 per project (2024–2025 round)",
+      summary:
+        "A joint initiative of the ANU Indonesia Project and SMERU Research Institute to identify and develop emerging Indonesian researchers, stimulate relationships between Indonesian and Australian institutions, and support quality research projects led by emerging/early-career Indonesian researchers. The most recent recipients listed on the official page are the 2024–2025 cohort.",
+      meta: [
+        ["Program type", "Indonesia–Australia collaborative research grants"],
+        ["Funding limit", "Up to AUD 10,000 per project"],
+        ["Project duration", "Maximum 12 months"],
+      ],
+      benefits: [
+        "Funding of up to AUD 10,000 per project (2024–2025 round)",
+        "Two-stage payment: 50% at the start of the project, and 50% after the research report, financial report, and proof of expenditure are submitted",
+        "Indonesia–Australia collaborative research experience for early-career Indonesian researchers",
+      ],
+      requirements: {
+        general: [
+          "The lead applicant is an emerging/early-career Indonesian researcher based at an Indonesian institution; co-applicants may be established researchers from Indonesian or Australian institutions",
+          "The research team is not required to include an Australian academic/institution, but proposals with Australian collaboration are prioritised",
+          "Proposals align with the Indonesia Project's main research themes and include a gender and inclusion (GEDSI) lens; women, researchers with disability, and researchers from diverse backgrounds are encouraged to apply",
+        ],
+        academic: [
+          "An emerging researcher is a researcher with a maximum of 7 years of academic/research work experience after completing postgraduate research training",
+        ],
+        documents: ["Follow the ANU Indonesia Project–SMERU Grant Conditions at the official guideline link"],
+      },
+      notes: [
+        "No active call deadline was listed on the official page when the data was checked (16 Dec 2026); monitor the official page for the next round.",
+        "The funding values, duration, and conditions above follow the May 2024 Conditions of Award for the 2024–2025 round; check the terms of the latest round on the official page. In the 2024–2025 round, ANU Indonesia Project academic staff were not eligible to be included in proposals.",
+        "Contact for the ANU Indonesia Project: Indonesia.Project@anu.edu.au.",
+      ],
+      testimonials: [
+        {
+          role: "ANU–SMERU Collaborative Research Grants recipient 2024–2025",
+          text: "Researching the cultural impact of coffee consumption on coffee value chains in Australia and Indonesia (“Have a cup of culture?”) as collaborative Indonesia–Australia research.",
+        },
+        {
+          role: "ANU–SMERU Collaborative Research Grants recipient 2024–2025",
+          text: "Researching the long-term impact of climate shocks on the wellbeing of people with disability in Indonesia — evidence from the Indonesian context for more inclusive policy.",
+        },
+      ],
+    },
   },
   {
     id: "grantconnect",
@@ -483,5 +761,25 @@ window.AUSTRALIAN_GRANTS = [
       { label: "Forecast opportunities", url: "https://www.grants.gov.au/Fo/List" },
     ],
     sourceCheckedAt: "2026-12-16",
+    en: {
+      provider: "Australian Government — GrantConnect",
+      category: "Opportunity directory",
+      fundingNote: "Varies by opportunity",
+      summary:
+        "GrantConnect is the Australian Government's grants information system that publishes upcoming and current grant opportunities (forecast & current) and awarded grants centrally. Each opportunity has its own provider, requirements, and deadlines, so this portal functions as a directory — not a single scheme with one deadline.",
+      meta: [
+        ["Service type", "Australian Government grant opportunities directory"],
+        ["Coverage", "Forecast opportunities, current opportunities, and grant awards"],
+      ],
+      requirements: {
+        general: [
+          "Follow the requirements and deadlines on the detail page of each opportunity on GrantConnect",
+          "Use the opportunity search/filter at the official link to find matching grants",
+        ],
+        academic: [],
+        documents: [],
+      },
+      notes: ["Deadlines differ by opportunity; there is no single deadline date for the whole portal."],
+    },
   },
 ];
