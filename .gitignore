@@ -1,0 +1,10 @@
+# Sistem operasi
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor & log
+.vscode/
+.idea/
+*.log
+*.tmp

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1B3A6B">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Australian Grant Calendar">
+  <title data-i18n="docTitleHome">Australian Grant Calendar</title>
+  <meta name="description" data-i18n-desc="metaDescHome" content="Daftar grant dan peluang pendanaan Australia beserta tanggal, penyedia, manfaat, persyaratan, dan tautan resmi.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>try{if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){}else if(sessionStorage.getItem("agc-transition")==="1"){document.documentElement.classList.add("page-transitioning");}else{document.documentElement.classList.add("page-loading");}}catch(e){}</script>
+</head>
+<body>
+  <a class="skip-link" href="#daftar-grant" data-i18n="skipHome">Lewati ke daftar grant</a>
+
+  <div class="transition-overlay" id="transition-overlay" aria-hidden="true">
+    <div class="transition-inner">
+      <p class="transition-wordmark">Australian Grant Calendar</p>
+      <div class="transition-bar"><span></span></div>
+      <p class="transition-label" id="transition-label" data-i18n="transitionLoading">Memuat…</p>
+    </div>
+  </div>
+
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <a class="brand-lockup" href="index.html" data-i18n-aria="brandAria" aria-label="Australian Grant Calendar — beranda">
+          <span class="brand-wordmark">Australian Grant Calendar</span>
+        </a>
+      </div>
+      <div class="header-tools">
+        <nav class="country-tabs" data-i18n-aria="countryNavAria" aria-label="Negara tujuan grant">
+          <span class="country-tab is-active" aria-current="page">Australia</span>
+        </nav>
+        <div class="lang-toggle" role="group" data-i18n-aria="langGroupAria" aria-label="Pilih bahasa">
+          <button type="button" data-set-lang="id" aria-pressed="true">Indonesia</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="page-intro">
+      <p class="hero-pill"><b>Australian Grant Calendar</b><span data-i18n="heroPillText">Direktori pendanaan resmi</span></p>
+      <h1><span data-i18n="heroTitleA">Semua peluang grant Australia,</span> <span class="accent-text" data-i18n="heroTitleB">dalam satu tempat.</span></h1>
+      <p><span data-i18n="heroDescPre">Tanggal, persyaratan, manfaat, dan tautan resmi dari penyedia — </span><strong data-i18n="heroDescStrong">diperiksa langsung dari situs resminya</strong><span data-i18n="heroDescPost">, lalu dihitung status dan hitung mundurnya untuk Anda.</span></p>
+      <div class="hero-actions">
+        <a class="button-primary" href="#daftar-grant"><span data-i18n="heroBtnList">Lihat daftar grant</span> <span class="btn-arr" aria-hidden="true">→</span></a>
+        <a class="btn-ghost" href="#cara-membaca" data-i18n="heroBtnHow">Cara membaca status</a>
+      </div>
+      <dl class="hero-stats" data-i18n-aria="statsAria" aria-label="Ringkasan direktori">
+        <div><dt id="stat-total">8</dt><dd data-i18n="statTotal">grant terdaftar</dd></div>
+        <div><dt id="stat-open">—</dt><dd data-i18n="statOpenLabel">peluang berjalan</dd></div>
+        <div><dt data-i18n="statCheckedDate">16 Des 2026</dt><dd data-i18n="statChecked">terakhir diperiksa</dd></div>
+      </dl>
+    </section>
+
+    <section class="filter-bar" data-i18n-aria="filterAria" aria-label="Pencarian dan filter grant">
+      <div class="filter-row">
+        <label class="field field-search">
+          <span data-i18n="searchLabel">Pencarian</span>
+          <input type="search" id="filter-search" data-i18n-placeholder="searchPlaceholder" placeholder="Cari nama grant, penyedia, atau bidang…"
+                 autocomplete="off" aria-describedby="result-count">
+        </label>
+        <label class="field">
+          <span data-i18n="categoryLabel">Jenis program</span>
+          <select id="filter-category">
+            <option value="" data-i18n="catAll">Semua jenis</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="statusLabel">Status</span>
+          <select id="filter-status">
+            <option value="" data-i18n="statusAll">Semua status</option>
+            <option value="open" data-i18n="status_open">Sedang dibuka</option>
+            <option value="notyet" data-i18n="status_notyet">Belum dibuka</option>
+            <option value="soon" data-i18n="status_soon">Tutup ≤30 hari</option>
+            <option value="closed" data-i18n="status_closed">Sudah ditutup</option>
+            <option value="unknown" data-i18n="status_unknown">Tanggal belum diumumkan</option>
+          </select>
+        </label>
+        <label class="field">
+          <span data-i18n="sortLabel">Urutan</span>
+          <select id="filter-sort">
+            <option value="deadline" data-i18n="sortDeadline">Deadline terdekat</option>
+            <option value="name" data-i18n="sortName">A–Z</option>
+          </select>
+        </label>
+        <button type="button" id="toggle-saved" class="saved-toggle" aria-pressed="false">
+          <span data-i18n="savedToggleText">Koleksi saya</span> <span class="saved-count" id="saved-count" hidden></span>
+        </button>
+      </div>
+    </section>
+
+    <p id="result-count" class="result-count" aria-live="polite"></p>
+
+    <main id="daftar-grant">
+      <div id="grant-list"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <h2 data-i18n="emptyTitle">Tidak ada grant yang cocok</h2>
+        <p data-i18n="emptyText">Tidak ada beasiswa yang cocok dengan filter. Ubah kata kunci atau longgarkan filter.</p>
+        <button type="button" id="reset-filters" class="text-button" data-i18n="emptyReset">Atur ulang filter</button>
+      </div>
+      <noscript>
+        <p class="empty-state"><span data-i18n="noscriptHomePre">Daftar grant membutuhkan JavaScript untuk menghitung status dan hitung mundur dari tanggal. Data grant tersedia pada berkas </span><code>data/grants.js</code><span data-i18n="noscriptHomePost">.</span></p>
+      </noscript>
+    </main>
+
+    <section class="testimoni" data-i18n-aria="testiAria" aria-label="Cerita dan hasil penerima grant">
+      <p class="section-eyebrow"><span aria-hidden="true"></span><span data-i18n="testiEyebrow">Cerita penerima</span></p>
+      <h2 data-i18n="testiTitle">Apa yang dihasilkan para penerima</h2>
+      <p class="testimoni-intro" data-i18n="testiIntro">Contoh nyata dari halaman resmi para penyelenggara — diparafrasekan dari sumbernya, dengan tautan langsung ke halaman asal.</p>
+      <div id="testimoni-list" class="testimoni-grid"></div>
+    </section>
+
+    <section class="navy-band" id="cara-membaca">
+      <p class="band-eyebrow"><span aria-hidden="true"></span><span data-i18n="bandEyebrow">Cara membaca halaman ini</span></p>
+      <h2 data-i18n="bandTitle">Status dihitung dari tanggal resmi penyedia</h2>
+      <div class="band-grid">
+        <div>
+          <h3 data-i18n="band1Title">Sedang dibuka</h3>
+          <p data-i18n="band1Text">Tanggal buka sudah lewat dan deadline belum lewat — atau peluang berjalan tanpa satu tenggat tunggal, seperti portal direktori.</p>
+        </div>
+        <div>
+          <h3 data-i18n="band2Title">Belum dibuka</h3>
+          <p data-i18n="band2Text">Tanggal pendaftaran sudah diumumkan penyedia, tetapi masa pengajuan belum dimulai. Hitung mundur tetap ditampilkan menuju deadline.</p>
+        </div>
+        <div>
+          <h3 data-i18n="band3Title">Belum diumumkan</h3>
+          <p data-i18n="band3Text">Penyedia belum mengumumkan tanggal panggilan terbaru. Tautan resminya tetap kami cantumkan untuk Anda pantau langsung.</p>
+        </div>
+      </div>
+      <a class="btn-ghost-light" href="https://www.grants.gov.au" target="_blank" rel="noopener noreferrer"><span data-i18n="bandBtnText">Buka direktori GrantConnect</span> <span aria-hidden="true">→</span></a>
+    </section>
+
+    <footer class="site-footer">
+      <p data-i18n="footerTextHome">
+        Tanggal, cakupan manfaat, dan persyaratan final ditetapkan oleh masing-masing penyedia beasiswa.
+        Data pada halaman ini bersumber dari halaman resmi masing-masing penyedia, terakhir diperiksa
+        16 Desember 2026 — verifikasi langsung pada tautan resmi penyedia sebelum mengajukan aplikasi.
+        Bagian yang belum diumumkan oleh penyedia ditandai “Belum diumumkan”, bukan diisi perkiraan.
+      </p>
+      <p class="footer-copy">© Australian Grant Calendar</p>
+    </footer>
+  </div>
+
+  <script src="data/grants.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
