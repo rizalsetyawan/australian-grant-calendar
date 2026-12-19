@@ -123,6 +123,9 @@
       req_academic: "Akademik & bahasa",
       req_documents: "Dokumen wajib",
       sec_testimonials: "Cerita & hasil penerima",
+      sec_courses: "Daftar kursus 2027–2028",
+      course_col_title: "Judul kursus",
+      course_col_year: "Tahun delivery (TBC)",
       source_official: "Sumber resmi",
       timeline_title: "Linimasa pendaftaran",
       tl_opens: "Pendaftaran dibuka",
@@ -241,6 +244,9 @@
       req_academic: "Academic & language",
       req_documents: "Required documents",
       sec_testimonials: "Stories & recipient outcomes",
+      sec_courses: "Course list 2027–2028",
+      course_col_title: "Course title",
+      course_col_year: "Delivery year (TBC)",
       source_official: "Official source",
       timeline_title: "Application timeline",
       tl_opens: "Applications open",
@@ -912,6 +918,21 @@
     );
   }
 
+  function courseListHTML(grant) {
+    if (!grant.courseList || !grant.courseList.length) return "";
+    var rows = grant.courseList
+      .map(function (c) {
+        return "<tr><td>" + esc(c.title) + "</td><td>" + esc(c.year) + "</td></tr>";
+      })
+      .join("");
+    return (
+      '<section class="detail-section"><h3>' + esc(t("sec_courses")) + "</h3>" +
+      '<div class="course-table-wrap"><table class="course-table"><thead><tr><th>' +
+      esc(t("course_col_title")) + "</th><th>" + esc(t("course_col_year")) +
+      "</th></tr></thead><tbody>" + rows + "</tbody></table></div></section>"
+    );
+  }
+
   function timelineHTML(grant) {
     var rows = [];
     function row(iso, label) {
@@ -1057,6 +1078,7 @@
       "</div>" +
       '<p class="grant-summary">' + esc(grant.summary || "") + "</p>" +
       '<dl class="grant-meta">' + meta + "</dl>" +
+      courseListHTML(grant) +
       '<div class="detail-columns">' +
       "<div>" +
       ((grant.benefits && grant.benefits.length)
